@@ -1,4 +1,6 @@
+import { lazy, Suspense } from 'react'
 import Hero from '../components/Hero.jsx'
+const ParticleHero = lazy(() => import('../components/ParticleHero.jsx'))
 import Accordion from '../components/Accordion.jsx'
 import WorkList from '../components/WorkList.jsx'
 import GameCards from '../components/GameCards.jsx'
@@ -19,6 +21,7 @@ function SectionHead({ title, count }) {
 export default function Home() {
   return (
     <Wrap>
+      <Suspense fallback={<div className="h-[78svh]" aria-hidden="true" />}><ParticleHero /></Suspense>
       <Hero />
       <Reveal><Accordion /></Reveal>
       <section className="py-16 sm:py-20 border-t border-white/10">

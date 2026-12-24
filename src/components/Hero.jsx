@@ -29,7 +29,7 @@ export default function Hero() {
     transition: { duration: 1, delay, ease: [0.22, 1, 0.36, 1] },
   })
   return (
-    <section className="min-h-svh flex flex-col justify-end pb-14 pt-28">
+    <section className="flex flex-col justify-end pb-14 pt-10 border-t border-white/10">
       <m.div {...fade(0)} className="flex flex-col sm:flex-row sm:justify-between gap-2 text-[0.72rem] sm:text-xs uppercase tracking-[0.18em] text-[#8e8b84] mb-8">
         <span>Portfolio — 2026</span>
         <span>Projects / Games / Pixels</span>
