@@ -13,7 +13,7 @@ export const PROJECTS = [
     img: '/img/reflay.webp',
     blurb: 'Bed Wars overlay.',
     desc: 'Personal Bed Wars overlay — lobby roster, threat scores, session stats.',
-    long: 'A personal overlay for Hypixel Bed Wars: live lobby roster read from game logs, per-player threat scores, session stats, and alt-tab auto-hide so it never gets in the way. Built to run locally and stay private — source and builds are not public, the repo is a project page.',
+    long: 'A personal overlay for Hypixel Bed Wars: live lobby roster read from game logs, per-player threat scores, session stats, and alt-tab auto-hide so it never gets in the way. Open source (MIT) — build it yourself with build.bat, paste your own Hypixel API key in Settings.',
     stack: ['Rust', 'egui', 'Desktop'],
     repo: 'https://github.com/Refrased/reflay',
   },
