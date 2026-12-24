@@ -6,7 +6,7 @@ const PANELS = [
   ...PROJECTS.filter((p) => p.img).map((p) => ({
     slug: p.slug, no: p.no, name: p.short, blurb: p.blurb, img: p.img, hue: false,
   })),
-  { slug: 'games', no: '05', name: 'Games', blurb: 'Snake, Memory, Aim — and five more.', img: '/img/reflay.webp', hue: true },
+  { slug: 'games', no: '★', name: 'Games', blurb: 'Snake, Memory, Aim — and more.', img: '/img/games.webp', hue: false },
 ]
 
 export default function Accordion() {

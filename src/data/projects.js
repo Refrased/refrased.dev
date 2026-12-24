@@ -19,7 +19,7 @@ export const PROJECTS = [
   },
   {
     slug: 'pixel', no: '03', name: 'Pixel Studio', short: 'Pixel Studio',
-    img: null,
+    img: '/img/pixel.webp',
     blurb: 'Draw pixels. Export PNGs.',
     desc: 'A pixel-art editor in your browser — draw, mirror, fill, export.',
     long: 'A tiny pixel-art studio that lives entirely in your browser: 16/24/32 grids, draw/erase/fill/eyedropper tools, mirror mode for symmetric sprites, undo/redo, crisp scaled PNG export, and a local gallery for everything you make. Nothing is uploaded — your art never leaves your device.',
@@ -28,7 +28,7 @@ export const PROJECTS = [
   },
   {
     slug: 'tracker', no: '04', name: 'Valorant Tracker', short: 'Valorant Tracker',
-    img: null,
+    img: '/img/tracker.webp',
     blurb: 'Rank, agents, maps — live stats.',
     desc: 'Live Valorant stats with your own free HenrikDev API key — rank, RR, agents, maps, recent matches.',
     long: 'A Valorant stats tracker that runs entirely in your browser. Bring a free HenrikDev API key (the page walks you through getting one), enter a Riot ID, and get current rank and RR, peak rank, K/D, headshot percentage, ACS, ADR, agent and map breakdowns, weapon stats, and expandable recent-match scoreboards. Your key stays in your browser — requests go directly to HenrikDev.',
@@ -37,7 +37,7 @@ export const PROJECTS = [
   },
   {
     slug: 'freebies', no: '05', name: 'Student Freebies Tracker', short: 'Freebies',
-    img: null,
+    img: '/img/freebies.webp',
     blurb: 'Loot every student offer.',
     desc: 'Every genuinely free thing a student in India can claim — verified, deadline-tracked, gotchas included.',
     long: 'A tracker for student freebies that actually exist: GitHub Pack, JetBrains, Figma, Azure credits, Google AI, swag seasons and certificates — each with its real deadline, eligibility, effort rating and the gotcha nobody mentions. Tick offers off as you claim them and watch your claimed value climb; everything is stored locally in your browser.',
