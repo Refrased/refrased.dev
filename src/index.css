@@ -39,10 +39,3 @@ body { background:#0a0a0b; color:#f5f2ec; font-family:Inter,system-ui,sans-serif
   .bg-drift, .bg-twinkle, .bg-pan-grid, .bg-pan-dots, .bg-pan-diag,
   .bg-pan-checker, .bg-breathe, .bg-breathe-c, .bg-spin-slow, .dice-roll { animation: none; }
 }
-/* Chrome/metallic kinetic type for the particle hero */
-.chrome-text {
-  background: linear-gradient(180deg, #fdfcf8 0%, #d8d5cc 28%, #7d7a72 48%, #f5f2ec 54%, #9a978d 72%, #e8e5dc 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-  filter: drop-shadow(0 6px 22px rgba(0,0,0,0.55));
-}
