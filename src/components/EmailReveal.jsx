@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 // Address is stored split + reversed and only assembled after a
 // press-and-hold, so scrapers reading the HTML/JS never see it plain.
-const PARTS = ['tcatnoc', 'ved.deserfer']
+const PARTS = ['tcatnoc', 'ved.desarfer']
 const assemble = () => PARTS.map((p) => [...p].reverse().join('')).join('@')
 const HOLD_MS = 700
 
