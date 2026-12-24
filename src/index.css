@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@theme {
+  --color-bg: #0a0a0b;
+  --color-ink: #f5f2ec;
+  --color-mut: #8e8b84;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+:root { --acc: #ff4655; }
+body[data-theme=sky]{--acc:#7dd3fc} body[data-theme=void]{--acc:#c084fc}
+body[data-theme=jade]{--acc:#2dd4bf} body[data-theme=ember]{--acc:#fb923c}
+body[data-theme=shadow]{--acc:#818cf8} body[data-theme=spark]{--acc:#facc15}
+body { background:#0a0a0b; color:#f5f2ec; font-family:Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+::selection { background:var(--acc); color:#0a0a0b; }
+.acc-text{color:var(--acc)} .acc-bg{background:var(--acc)} .acc-border{border-color:var(--acc)}
+@keyframes bg-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-8%,-18px,0); } }
+.bg-drift { animation: bg-drift 5s ease-in-out infinite alternate; }
+@keyframes bg-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+.bg-twinkle { opacity: 0.4; animation: bg-twinkle 4s ease-in-out infinite; }
+/* Animated background patterns — transform/opacity only, GPU-friendly.
+   Tile pans translate by exactly one tile so the loop is seamless. */
+@keyframes bg-pan-grid { from { transform: translate3d(0,0,0); } to { transform: translate3d(56px,56px,0); } }
+.bg-pan-grid { animation: bg-pan-grid 6s linear infinite; will-change: transform; }
+@keyframes bg-pan-dots { 0% { transform: translate3d(0,0,0); opacity:.75; } 50% { opacity:1; } 100% { transform: translate3d(22px,22px,0); opacity:.75; } }
+.bg-pan-dots { animation: bg-pan-dots 5s linear infinite; will-change: transform, opacity; }
+@keyframes bg-pan-diag { from { transform: translate3d(0,0,0); } to { transform: translate3d(36.77px,0,0); } }
+.bg-pan-diag { animation: bg-pan-diag 3.5s linear infinite; will-change: transform; }
+@keyframes bg-pan-checker { from { transform: translate3d(0,0,0); } to { transform: translate3d(64px,64px,0); } }
+.bg-pan-checker { animation: bg-pan-checker 8s linear infinite; will-change: transform; }
+@keyframes bg-breathe { 0%,100% { transform: scale(1); opacity:.8; } 50% { transform: scale(1.12); opacity:1; } }
+.bg-breathe { animation: bg-breathe 6s ease-in-out infinite; will-change: transform, opacity; }
+@keyframes bg-breathe-c { 0%,100% { transform: translateX(-50%) scale(1); opacity:.8; } 50% { transform: translateX(-50%) scale(1.12); opacity:1; } }
+.bg-breathe-c { animation: bg-breathe-c 7s ease-in-out infinite; will-change: transform, opacity; }
+@keyframes bg-spin-slow { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.05); } to { transform: rotate(360deg) scale(1); } }
+.bg-spin-slow { animation: bg-spin-slow 36s linear infinite; will-change: transform; }
+@keyframes dice-roll { 0% { transform: rotate(0deg) scale(1); } 40% { transform: rotate(200deg) scale(1.25); } 100% { transform: rotate(360deg) scale(1); } }
+.dice-roll { animation: dice-roll .55s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) {
+  .bg-drift, .bg-twinkle, .bg-pan-grid, .bg-pan-dots, .bg-pan-diag,
+  .bg-pan-checker, .bg-breathe, .bg-breathe-c, .bg-spin-slow, .dice-roll { animation: none; }
+}
