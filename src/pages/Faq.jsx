@@ -3,9 +3,8 @@ import Reveal from '../components/Reveal.jsx'
 import EmailReveal from '../components/EmailReveal.jsx'
 
 const QA = [
-  ['What is this site?', 'A personal corner of the internet: projects, an ASCII video toy, and eight tiny games. Built with React, Vite and Tailwind.'],
+  ['What is this site?', 'A personal corner of the internet: projects, an ASCII video toy, and tiny games. Built with React, Vite and Tailwind.'],
   ['Is anything uploaded in ASCII Cam?', 'No. Video never leaves your browser; every frame is converted locally on a canvas.'],
-  ['Are the project demos the real models?', 'They are lightweight in-browser versions so you can poke them instantly. The full models and code live in the GitHub repos.'],
   ['What are the colour dots on the homepage?', 'Theme loadouts. Pick one and the whole site re-skins around that accent. Your choice is remembered on your device.'],
   ['Any keyboard shortcuts?', '⌘K (or Ctrl+K) opens the command palette — jump to any project, game or page without touching the mouse.'],
 ]

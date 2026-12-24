@@ -7,7 +7,7 @@ import { THEMES, applyTheme } from '../data/themes.js'
 import { BACKGROUNDS, applyBackground, randomizeLook } from '../data/backgrounds.js'
 
 const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a']
-const PAGES = ['home', 'work', 'games', 'faq', 'privacy', ...PROJECTS.map((p) => p.slug), ...GAMES.map((g) => g.slug)]
+const PAGES = ['home', 'projects', 'games', 'about', 'faq', 'privacy', ...PROJECTS.map((p) => p.slug), ...GAMES.map((g) => g.slug)]
 
 const BANNER = [
   'refrased.dev terminal — type "help" to begin.',

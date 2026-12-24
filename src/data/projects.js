@@ -1,24 +1,6 @@
 export const PROJECTS = [
   {
-    slug: 'nlp', no: '01', name: 'NLP Triage Agent', short: 'NLP Agent',
-    img: '/img/nlp.webp',
-    blurb: 'Intent, entities, urgency — live demo.',
-    desc: 'Autonomous support triage — intent classification, entity extraction, urgency scoring, and a perceive → decide → act → observe loop.',
-    long: 'An autonomous agent that reads incoming support messages and decides what they are, how urgent they are, and what happens next. TF-IDF + Logistic Regression handles intent classification, regex extractors pull out entities like amounts, invoice numbers and emails, and an urgency scorer escalates the messages that cannot wait.',
-    stack: ['Python', 'scikit-learn', 'TF-IDF', 'NLP'],
-    repo: 'https://github.com/Refrased/nlp-triage-ai-agent',
-  },
-  {
-    slug: 'fake', no: '02', name: 'Fake Review Detection', short: 'Fake Reviews',
-    img: '/img/fake.webp',
-    blurb: 'TF-IDF spots the hype.',
-    desc: 'TF-IDF + Logistic Regression against manufactured hype.',
-    long: 'A classifier that separates genuine product reviews from manufactured hype. Reviews are vectorized with TF-IDF and scored by Logistic Regression, served through a small Flask app. The in-browser demo below is a tiny hype-signal heuristic — the trained model lives in the repo.',
-    stack: ['Python', 'Flask', 'scikit-learn', 'ML'],
-    repo: 'https://github.com/Refrased/fake-product-review-detection',
-  },
-  {
-    slug: 'ascii', no: '03', name: 'ASCII Cam', short: 'ASCII Cam',
+    slug: 'ascii', no: '01', name: 'ASCII Cam', short: 'ASCII Cam',
     img: '/img/ascii.webp',
     blurb: 'Video into animated pixels.',
     desc: 'Any video, turned into animated ASCII pixels in your browser.',
@@ -27,16 +9,7 @@ export const PROJECTS = [
     repo: null,
   },
   {
-    slug: 'ewaste', no: '04', name: 'EcoSalvage DB', short: 'EcoSalvage',
-    img: null,
-    blurb: 'E-waste recovery, modelled properly.',
-    desc: 'E-waste dismantling and component recovery, 3NF MySQL with Flask.',
-    long: 'A database system for e-waste dismantling and component recovery: devices come in, get dismantled, and their components are graded and tracked for reuse. Seven tables normalized to 3NF, with views, stored procedures and triggers in MySQL, and a Flask front end.',
-    stack: ['MySQL', 'Flask', '3NF', 'SQL'],
-    repo: 'https://github.com/Refrased/ewaste-db-project',
-  },
-  {
-    slug: 'reflay', no: '05', name: 'REFLAY', short: 'REFLAY',
+    slug: 'reflay', no: '02', name: 'REFLAY', short: 'REFLAY',
     img: '/img/reflay.webp',
     blurb: 'Bed Wars overlay.',
     desc: 'Personal Bed Wars overlay — lobby roster, threat scores, session stats.',
@@ -45,7 +18,7 @@ export const PROJECTS = [
     repo: 'https://github.com/Refrased/reflay',
   },
   {
-    slug: 'pixel', no: '06', name: 'Pixel Studio', short: 'Pixel Studio',
+    slug: 'pixel', no: '03', name: 'Pixel Studio', short: 'Pixel Studio',
     img: null,
     blurb: 'Draw pixels. Export PNGs.',
     desc: 'A pixel-art editor in your browser — draw, mirror, fill, export.',
@@ -54,7 +27,7 @@ export const PROJECTS = [
     repo: 'https://github.com/Refrased/pixel-studio',
   },
   {
-    slug: 'tracker', no: '07', name: 'Valorant Tracker', short: 'Valorant Tracker',
+    slug: 'tracker', no: '04', name: 'Valorant Tracker', short: 'Valorant Tracker',
     img: null,
     blurb: 'Rank, agents, maps — live stats.',
     desc: 'Live Valorant stats with your own free HenrikDev API key — rank, RR, agents, maps, recent matches.',
@@ -63,7 +36,7 @@ export const PROJECTS = [
     repo: null,
   },
   {
-    slug: 'freebies', no: '08', name: 'Student Freebies Tracker', short: 'Freebies',
+    slug: 'freebies', no: '05', name: 'Student Freebies Tracker', short: 'Freebies',
     img: null,
     blurb: 'Loot every student offer.',
     desc: 'Every genuinely free thing a student in India can claim — verified, deadline-tracked, gotchas included.',

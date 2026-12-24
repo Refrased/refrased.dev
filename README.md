@@ -1,6 +1,6 @@
 # refrased.dev
 
-Personal site — projects, experiments, and eight tiny games. Premium dark
+Personal site — projects, experiments, and tiny games. Premium dark
 agency look, accent-theme loadouts, command palette, zero tracking.
 
 ## Stack
@@ -19,8 +19,8 @@ src/
   data/        projects.js · games.js · themes.js   (single source of content)
   components/  Header · Footer · Hero · Accordion · WorkList · GameCards
                Reveal · PageShell · CommandPalette · CursorGlow
-  pages/       Home · Work · Games · ProjectPage · NlpDemo · FakeDemo
-               AsciiCam · Faq · Privacy · NotFound
+  pages/       Home · Work (Projects) · Games · ProjectPage · About
+               AsciiCam · Tracker · PixelStudio · Freebies · Faq · Privacy
   games/       Snake · Memory · AimTrainer · Reaction · Typing
                Clicker · Minesweeper · Game2048
   App.jsx      routes + theme boot + palette state
@@ -29,7 +29,7 @@ public/img/    project artwork (WebP)
 
 ## Routes
 
-`/` `/work` `/nlp` `/fake` `/ascii` `/ewaste` `/reflay` `/games`
+`/` `/projects` `/ascii` `/pixel` `/tracker` `/freebies` `/reflay` `/games` `/about`
 `/snake` `/memory` `/aim` `/reaction` `/typing` `/clicker`
 `/minesweeper` `/2048` `/faq` `/privacy`
 
@@ -48,6 +48,4 @@ npm run preview  # preview the production build
 - Accent themes (Crimson, Sky, Void, Jade, Ember, Shadow, Spark) persist in
   `localStorage` under `theme2`; game best-scores are stored the same way.
 - ASCII Cam runs 100% locally in the browser — video is never uploaded.
-- Project demos are lightweight in-browser heuristics; the full models live
-  in their GitHub repos.
 

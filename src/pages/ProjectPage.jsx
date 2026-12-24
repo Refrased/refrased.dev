@@ -31,7 +31,7 @@ export default function ProjectPage({ project, children }) {
       </Reveal>
       {children}
       <div className="mt-16">
-        <Link to="/work" className="text-[#8e8b84] underline underline-offset-4 hover:text-[#f5f2ec]">← All work</Link>
+        <Link to="/projects" className="text-[#8e8b84] underline underline-offset-4 hover:text-[#f5f2ec]">← All projects</Link>
       </div>
     </PageShell>
   )

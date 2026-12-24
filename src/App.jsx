@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -9,13 +9,12 @@ const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'))
 const CursorGlow = lazy(() => import('./components/CursorGlow.jsx'))
 const Terminal = lazy(() => import('./components/Terminal.jsx'))
 import Home from './pages/Home.jsx'
-import Work from './pages/Work.jsx'
+import Projects from './pages/Work.jsx'
+import About from './pages/About.jsx'
 import Games from './pages/Games.jsx'
 import ProjectPage from './pages/ProjectPage.jsx'
 // Heavy pages load on demand — home stays light.
 const importers = {
-  '/nlp': () => import('./pages/NlpDemo.jsx'),
-  '/fake': () => import('./pages/FakeDemo.jsx'),
   '/ascii': () => import('./pages/AsciiCam.jsx'),
   '/pixel': () => import('./pages/PixelStudio.jsx'),
   '/tracker': () => import('./pages/Tracker.jsx'),
@@ -29,8 +28,6 @@ const importers = {
   '/minesweeper': () => import('./games/Minesweeper.jsx'),
   '/2048': () => import('./games/Game2048.jsx'),
 }
-const NlpDemo = lazy(importers['/nlp'])
-const FakeDemo = lazy(importers['/fake'])
 const AsciiCam = lazy(importers['/ascii'])
 const PixelStudio = lazy(importers['/pixel'])
 const Tracker = lazy(importers['/tracker'])
@@ -122,14 +119,13 @@ export default function App() {
         <Suspense fallback={<PageLoading />}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/nlp" element={<NlpDemo />} />
-          <Route path="/fake" element={<FakeDemo />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/work" element={<Navigate to="/projects" replace />} />
+          <Route path="/about" element={<About />} />
           <Route path="/ascii" element={<AsciiCam />} />
           <Route path="/pixel" element={<PixelStudio />} />
           <Route path="/tracker" element={<Tracker />} />
           <Route path="/freebies" element={<Freebies />} />
-          <Route path="/ewaste" element={<ProjectPage project={projectBySlug('ewaste')} />} />
           <Route path="/reflay" element={<ProjectPage project={projectBySlug('reflay')} />} />
           <Route path="/games" element={<Games />} />
           <Route path="/snake" element={<Snake />} />

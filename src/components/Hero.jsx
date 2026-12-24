@@ -40,12 +40,11 @@ export default function Hero() {
       </m.h1>
       <m.div {...fade(0.28)} className="mt-10 flex flex-wrap items-end justify-between gap-6">
         <p className="text-[#8e8b84] text-base sm:text-lg leading-relaxed max-w-md">
-          Six builds, eight games, one ASCII camera, one pixel studio. Everything here is real,
-          running, and one click deep.
+          Apps, games, a camera that turns video into pixels, a pixel studio. Everything here is real, running, and one click deep.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Magnetic>
-            <Link to="/work" className="inline-block rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-7 py-3.5 text-sm hover:[background:var(--acc)] transition-colors">See the work</Link>
+            <Link to="/projects" className="inline-block rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-7 py-3.5 text-sm hover:[background:var(--acc)] transition-colors">See the projects</Link>
           </Magnetic>
           <Magnetic>
             <Link to="/pixel" className="inline-block rounded-full border border-white/25 font-semibold px-7 py-3.5 text-sm hover:[border-color:var(--acc)] transition-colors">Open Pixel Studio</Link>

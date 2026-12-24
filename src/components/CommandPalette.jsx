@@ -5,10 +5,11 @@ import { GAMES } from '../data/games.js'
 
 const ITEMS = [
   { label: 'Home', hint: 'Page', to: '/' },
-  { label: 'Work', hint: 'Page', to: '/work' },
+  { label: 'Projects', hint: 'Page', to: '/projects' },
   { label: 'Games', hint: 'Page', to: '/games' },
   ...PROJECTS.map((p) => ({ label: p.name, hint: 'Project', to: '/' + p.slug })),
   ...GAMES.map((g) => ({ label: g.name, hint: 'Game', to: '/' + g.slug })),
+  { label: 'About', hint: 'Page', to: '/about' },
   { label: 'FAQ', hint: 'Page', to: '/faq' },
   { label: 'Privacy', hint: 'Page', to: '/privacy' },
 ]
