@@ -28,6 +28,9 @@ const importers = {
   '/clicker': () => import('./games/Clicker.jsx'),
   '/minesweeper': () => import('./games/Minesweeper.jsx'),
   '/2048': () => import('./games/Game2048.jsx'),
+  '/spend-ambani': () => import('./games/SpendAmbani.jsx'),
+  '/perfect-circle': () => import('./games/PerfectCircle.jsx'),
+  '/password-erp': () => import('./games/PasswordErp.jsx'),
 }
 const AsciiCam = lazy(importers['/ascii'])
 const PixelStudio = lazy(importers['/pixel'])
@@ -45,6 +48,9 @@ const Typing = lazy(importers['/typing'])
 const Clicker = lazy(importers['/clicker'])
 const Minesweeper = lazy(importers['/minesweeper'])
 const Game2048 = lazy(importers['/2048'])
+const SpendAmbani = lazy(importers['/spend-ambani'])
+const PerfectCircle = lazy(importers['/perfect-circle'])
+const PasswordErp = lazy(importers['/password-erp'])
 
 function PageLoading() {
   return (
@@ -139,6 +145,9 @@ export default function App() {
           <Route path="/clicker" element={<Clicker />} />
           <Route path="/minesweeper" element={<Minesweeper />} />
           <Route path="/2048" element={<Game2048 />} />
+          <Route path="/spend-ambani" element={<SpendAmbani />} />
+          <Route path="/perfect-circle" element={<PerfectCircle />} />
+          <Route path="/password-erp" element={<PasswordErp />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
