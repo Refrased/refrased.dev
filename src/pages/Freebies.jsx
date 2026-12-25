@@ -21,7 +21,7 @@ function loadClaimed() {
 }
 
 const TYPE_LABEL = { free: 'Free', discount: 'Discount', chance: 'Chance-based' }
-const STATUS_LABEL = { open: 'Open now', seasonal: 'Seasonal', expected: 'Expected' }
+const STATUS_LABEL = { open: 'Open now', seasonal: 'Seasonal', expected: 'Expected', paused: 'Paused' }
 
 export default function Freebies() {
   const reduce = useReducedMotion()
@@ -44,7 +44,7 @@ export default function Freebies() {
     })
 
   const totalValue = useMemo(
-    () => FREEBIES.filter((f) => f.type === 'free' && !isExpired(f)).reduce((s, f) => s + f.valueINR, 0), [])
+    () => FREEBIES.filter((f) => f.type === 'free' && !isExpired(f) && f.status !== 'paused').reduce((s, f) => s + f.valueINR, 0), [])
   const claimedValue = useMemo(
     () => FREEBIES.filter((f) => claimed.has(f.id)).reduce((s, f) => s + f.valueINR, 0), [claimed])
   const pct = totalValue ? Math.min(100, Math.round((claimedValue / totalValue) * 100)) : 0
