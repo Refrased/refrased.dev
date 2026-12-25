@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router-dom'
 const links = [
-  ['/', 'Home'], ['/projects', 'Projects'], ['/games', 'Games'], ['/about', 'About'],
+  ['/', 'Home'], ['/projects', 'Projects'], ['/tools', 'Tools'], ['/games', 'Games'], ['/about', 'About'],
 ]
 export default function Header({ onPalette }) {
   return (
@@ -9,7 +9,7 @@ export default function Header({ onPalette }) {
         <Link to="/" className="font-semibold tracking-tight text-white text-lg">
           refrased<span className="acc-text">.dev</span>
         </Link>
-        <nav className="flex items-center gap-4 sm:gap-8">
+        <nav className="flex items-center gap-3 sm:gap-8">
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'}
               className={({ isActive }) =>
