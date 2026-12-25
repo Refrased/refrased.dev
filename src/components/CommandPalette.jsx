@@ -6,6 +6,7 @@ import { GAMES } from '../data/games.js'
 const ITEMS = [
   { label: 'Home', hint: 'Page', to: '/' },
   { label: 'Projects', hint: 'Page', to: '/projects' },
+  { label: 'Tools', hint: 'Page', to: '/tools' },
   { label: 'Games', hint: 'Page', to: '/games' },
   ...PROJECTS.map((p) => ({ label: p.name, hint: 'Project', to: '/' + p.slug })),
   ...GAMES.map((g) => ({ label: g.name, hint: 'Game', to: '/' + g.slug })),
