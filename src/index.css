@@ -39,3 +39,7 @@ body { background:#0a0a0b; color:#f5f2ec; font-family:Inter,system-ui,sans-serif
   .bg-drift, .bg-twinkle, .bg-pan-grid, .bg-pan-dots, .bg-pan-diag,
   .bg-pan-checker, .bg-breathe, .bg-breathe-c, .bg-spin-slow, .dice-roll { animation: none; }
 }
+
+@keyframes brand-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.brand-marquee { animation: brand-marquee 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .brand-marquee { animation: none; } }

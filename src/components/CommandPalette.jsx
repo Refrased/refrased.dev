@@ -9,6 +9,7 @@ const ITEMS = [
   { label: 'Games', hint: 'Page', to: '/games' },
   ...PROJECTS.map((p) => ({ label: p.name, hint: 'Project', to: '/' + p.slug })),
   ...GAMES.map((g) => ({ label: g.name, hint: 'Game', to: '/' + g.slug })),
+  { label: 'Brand Identity', hint: 'Page', to: '/brand' },
   { label: 'About', hint: 'Page', to: '/about' },
   { label: 'FAQ', hint: 'Page', to: '/faq' },
   { label: 'Privacy', hint: 'Page', to: '/privacy' },
