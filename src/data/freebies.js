@@ -1,4 +1,4 @@
-// Student freebies — verified 25 Dec 2026. Values are conservative INR
+// Student freebies — verified 28 Dec 2026. Values are conservative INR
 // estimates for the tracker total; always confirm on the official page.
 //
 // HOW TO UPDATE: copy any offer block, change the fields, done — the page
@@ -400,6 +400,78 @@ export const FREEBIES = [
     url: 'https://www.airtel.in/',
     note: 'Claim by 27 Jan 2027. Not a student offer — Airtel customers only.',
   },
+  {
+    id: 'aws-student-rewards', name: 'AWS Student Rewards — credits + cert voucher', provider: 'AWS',
+    category: 'Swag & certs', value: '$30 credits + $100 cert voucher', valueINR: 11000, type: 'free',
+    deadline: null, status: 'open', effort: 3,
+    eligibility: 'Students 18+, SheerID-verified (India eligible)',
+    blurb: '12 months Skill Builder Premium on verification; $10 credits at 7 Builder badges, $20 more at 14, $100 Foundational cert voucher at 21.',
+    url: 'https://builder.aws.com/student-rewards',
+    note: 'Badges are Builder Center community badges (posts, comments, streaks), not course badges — the voucher takes weeks of streaks. No card.',
+  },
+  {
+    id: 'grok-campus-leads', name: 'Grok Campus Leads — X Ultra for 1 year', provider: 'Grok / SpaceXSI',
+    category: 'AI', value: 'X Ultra 1 yr if selected', valueINR: 60000, type: 'chance',
+    deadline: '2027-01-05', status: 'open', effort: 3,
+    eligibility: 'Current university students; country eligibility not stated — confirm before applying',
+    blurb: 'Selected leads get a year of X Ultra, swag, hackathon travel and an all-expenses San Francisco kick-off trip.',
+    url: 'https://grok.com/campus-leads',
+    note: 'Selective, ~5 hrs/week running campus events. Application includes a 2-minute video.',
+  },
+  {
+    id: 'aws-sbg-leader', name: 'AWS Student Builder Group Leader', provider: 'AWS',
+    category: 'Swag & certs', value: 'Credits + cert vouchers + swag', valueINR: 10000, type: 'chance',
+    deadline: '2027-01-24', status: 'open', effort: 3,
+    eligibility: 'Students 18+ with 12+ months left at their institution',
+    blurb: 'Start a campus AWS group: credits, certification vouchers, QA learning licence and milestone swag.',
+    url: 'https://builder.aws.com/content/3ITldzpQS7bvgVN01IkU2rFJn1o/applications-are-open-become-an-aws-student-builder-group-leader',
+    note: 'New groups only in this round; 12-month term hosting events. Written application plus a short video.',
+  },
+  {
+    id: 'aws-amplify-hackathon', name: 'AWS Amplify Your Ideas hackathon', provider: 'AWS',
+    category: 'Swag & certs', value: 'Up to $15,000 + $5,000 credits', valueINR: 100000, type: 'chance',
+    deadline: '2027-01-15', status: 'open', effort: 3,
+    eligibility: 'Builders 18+ with a Builder Center profile; some countries excluded — check the rules',
+    blurb: 'Ship a new web app on the Amplify free tier; 10 winners share $100,000 cash, credits and a swag bundle.',
+    url: 'https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas',
+    note: 'Only 10 of thousands win. Needs live app, repo, demo video and a 500+ word article.',
+  },
+  {
+    id: 'sarvam-captain', name: 'Sarvam Captain — campus ambassador', provider: 'Sarvam AI',
+    category: 'AI', value: 'Credits + event support', valueINR: 5000, type: 'chance',
+    deadline: null, status: 'open', effort: 3,
+    eligibility: 'Students at Indian universities; selective, one Captain per campus',
+    blurb: 'Run Sarvam talks, workshops and hackathons on campus with credits, speakers and team support.',
+    url: 'https://www.sarvam.ai/campus',
+    note: 'No deadline shown and no stipend stated — credits and support, not cash.',
+  },
+  {
+    id: 'ibm-z-ambassador', name: 'IBM Z Student Ambassador', provider: 'IBM / Your Big Year',
+    category: 'Swag & certs', value: 'Credentials + mentorship', valueINR: 3000, type: 'chance',
+    deadline: null, status: 'open', window: 'Rolling intakes to Mar 2027', effort: 3,
+    eligibility: 'Students 18+ in listed countries including India',
+    blurb: 'Year-long mainframe leadership program with IBM credentials, mentorship and campus events.',
+    url: 'https://www.yourbigyear.com/ibm-z-student-ambassador-program',
+    note: 'Selective; ~5 hrs/week and an IBM Z Xplore Concepts badge required after provisional acceptance.',
+  },
+  {
+    id: 'claude-oss', name: 'Claude for Open Source — 6 months Ultra', provider: 'Anthropic',
+    category: 'AI', value: '~₹90,000 if selected', valueINR: 90000, type: 'chance',
+    deadline: null, status: 'open', effort: 1,
+    eligibility: 'OSS maintainers/contributors clearing a usage bar, or Ecosystem Impact track',
+    blurb: 'Selected open-source maintainers get 6 months of Claude Ultra free.',
+    url: 'https://claude.com/open-source-max',
+    note: 'Rolling review, capped at 10,000 recipients; only approvals get an email.',
+  },
+  {
+    id: 'perplexity-education', name: 'Perplexity Education Pro — student pricing', provider: 'Perplexity',
+    category: 'Discounts', value: '$10/mo student pricing', valueINR: 0, type: 'discount',
+    deadline: null, status: 'open', effort: 1,
+    eligibility: 'Students & educators, SheerID-verified yearly',
+    blurb: 'Perplexity Pro at half price for verified students.',
+    url: 'https://www.perplexity.ai/',
+    note: 'Discounted, not free — billed in USD, so the card needs international payments on.',
+  },
 ]
 
-export const LAST_UPDATED = '25 Dec 2026'
+export const LAST_UPDATED = '28 Dec 2026'
