@@ -4,6 +4,7 @@ import { THEMES, THEME_EVENT, applyTheme, storedTheme } from '../data/themes.js'
 import { BACKGROUNDS, BG_EVENT, applyBackground, randomizeLook, storedBackground } from '../data/backgrounds.js'
 import { Link } from 'react-router-dom'
 import Magnetic from './Magnetic.jsx'
+import LottieRocket from './LottieRocket.jsx'
 
 export default function Hero() {
   const [theme, setTheme] = useState(storedTheme())
@@ -34,10 +35,13 @@ export default function Hero() {
         <span>Portfolio — 2026</span>
         <span>Projects / Games / Pixels</span>
       </m.div>
-      <m.h1 {...fade(0.12)} className="uppercase font-semibold leading-[0.88] tracking-tight text-[clamp(3.4rem,13.5vw,12rem)]">
-        Pick your<br />
-        <span className="font-serif italic normal-case font-normal acc-text">loadout.</span>
-      </m.h1>
+      <div className="relative">
+        <m.h1 {...fade(0.12)} className="uppercase font-semibold leading-[0.88] tracking-tight text-[clamp(3.4rem,13.5vw,12rem)]">
+          Pick your<br />
+          <span className="font-serif italic normal-case font-normal acc-text">loadout.</span>
+        </m.h1>
+        <LottieRocket className="pointer-events-none absolute -top-20 right-0 w-24 sm:-top-28 sm:w-40 lg:-top-36 lg:right-6 lg:w-56" />
+      </div>
       <m.div {...fade(0.28)} className="mt-10 flex flex-wrap items-end justify-between gap-6">
         <p className="text-[#8e8b84] text-base sm:text-lg leading-relaxed max-w-md">
           Apps, games, a camera that turns video into pixels, a pixel studio. Everything here is real, running, and one click deep.
