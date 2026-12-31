@@ -44,5 +44,14 @@ export const PROJECTS = [
     stack: ['React', 'LocalStorage', 'Data'],
     repo: null,
   },
+  {
+    slug: 'frameboard', no: '06', name: 'Frameboard', short: 'Frameboard',
+    img: null, imgLazy: 'frameboard',
+    blurb: 'Bookmark boards for your new tab.',
+    desc: 'Free, local-only Chrome new-tab bookmark boards — 8 arrangements, 18 styles, animated wallpapers.',
+    long: 'A free, open-source Chrome extension that turns your new tab into bookmark boards floating over your wallpaper. Center Stage keeps the subject clear with boards left and right; 8 arrangements and 18 styles, animated GIF/MP4/WebM wallpapers, smart search, and no account or tracking — everything stays local. 653 KB, MIT, free forever.',
+    stack: ['Chrome Extension', 'JavaScript', 'MIT'],
+    repo: 'https://github.com/Refrased/frameboard',
+  },
 ]
 export const projectBySlug = (slug) => PROJECTS.find((p) => p.slug === slug)

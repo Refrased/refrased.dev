@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PROJECTS } from '../data/projects.js'
 
 const PANELS = [
-  ...PROJECTS.filter((p) => p.img).map((p) => ({
-    slug: p.slug, no: p.no, name: p.short, blurb: p.blurb, img: p.img, hue: false,
+  ...PROJECTS.filter((p) => p.img || p.imgLazy).map((p) => ({
+    slug: p.slug, no: p.no, name: p.short, blurb: p.blurb, img: p.img, imgLazy: p.imgLazy, hue: false,
   })),
   { slug: 'games', no: '★', name: 'Games', blurb: 'Snake, Memory, Aim — and more.', img: '/img/games.webp', hue: false },
 ]
@@ -12,6 +12,11 @@ const PANELS = [
 export default function Accordion() {
   const navigate = useNavigate()
   const [open, setOpen] = useState(0)
+  const [lazyImgs, setLazyImgs] = useState({})
+  useEffect(() => {
+    // Frameboard's card ships as an inlined data URI in its own chunk.
+    import('../data/frameboardCard.js').then((m) => setLazyImgs({ frameboard: m.default })).catch(() => {})
+  }, [])
   const click = (i, slug) => {
     if (window.innerWidth <= 768 && open !== i) { setOpen(i); return }
     navigate('/' + slug)
@@ -25,9 +30,9 @@ export default function Accordion() {
           <div key={p.slug + p.no} onClick={() => click(i, p.slug)}
             onMouseEnter={() => setOpen(i)}
             className={`relative overflow-hidden rounded-2xl cursor-pointer min-w-[46px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${active ? 'h-[340px] md:h-auto md:flex-[3.6]' : 'h-[104px] md:h-auto md:flex-1'}`}>
-            <img src={p.img} alt={p.name} width="640" height="960" decoding="async"
+            {(p.img || lazyImgs[p.imgLazy]) && <img src={p.img || lazyImgs[p.imgLazy]} alt={p.name} width="640" height="960" decoding="async"
               loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'low'}
-              className={`absolute inset-0 w-full h-full object-cover saturate-[0.9] ${p.hue ? 'hue-rotate-[80deg]' : ''}`} />
+              className={`absolute inset-0 w-full h-full object-cover saturate-[0.9] ${p.hue ? 'hue-rotate-[80deg]' : ''}`} />}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/85" />
             <span className={`hidden md:block absolute left-1/2 bottom-6 -translate-x-1/2 rotate-180 [writing-mode:vertical-rl] text-[0.68rem] tracking-[0.3em] uppercase text-white whitespace-nowrap transition-opacity duration-300 ${active ? 'opacity-0' : 'opacity-100'}`}>
               {p.name}
