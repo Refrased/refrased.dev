@@ -21,6 +21,7 @@ const importers = {
   '/freebies': () => import('./pages/Freebies.jsx'),
   '/tools': () => import('./pages/Tools.jsx'),
   '/frameboard': () => import('./pages/Frameboard.jsx'),
+  '/livewall': () => import('./pages/Livewall.jsx'),
   '/brand': () => import('./pages/Brand.jsx'),
   '/snake': () => import('./games/Snake.jsx'),
   '/memory': () => import('./games/Memory.jsx'),
@@ -40,6 +41,7 @@ const Tracker = lazy(importers['/tracker'])
 const Freebies = lazy(importers['/freebies'])
 const Tools = lazy(importers['/tools'])
 const Frameboard = lazy(importers['/frameboard'])
+const Livewall = lazy(importers['/livewall'])
 const Brand = lazy(importers['/brand'])
 import Faq from './pages/Faq.jsx'
 import Privacy from './pages/Privacy.jsx'
@@ -140,6 +142,7 @@ export default function App() {
           <Route path="/freebies" element={<Freebies />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/frameboard" element={<Frameboard />} />
+          <Route path="/livewall" element={<Livewall />} />
           <Route path="/brand" element={<Brand />} />
           <Route path="/reflay" element={<ProjectPage project={projectBySlug('reflay')} />} />
           <Route path="/games" element={<Games />} />

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 
-for (const name of ['og.jpg', 'og-frameboard.jpg', 'og-ascii.jpg']) {
+for (const name of ['og.jpg', 'og-frameboard.jpg', 'og-ascii.jpg', 'og-livewall.jpg']) {
   const b64 = readFileSync(join(root, 'scripts/og', name + '.b64'), 'utf8');
   writeFileSync(join(dist, name), Buffer.from(b64.replace(/\s/g, ''), 'base64'));
 }
@@ -32,6 +32,14 @@ const routes = [
     image: 'https://refrased.dev/og-ascii.jpg',
     url: 'https://refrased.dev/ascii',
   },
+  {
+    path: 'livewall',
+    title: 'Livewall by Refrased — Wallpaper Engine, but free and light.',
+    description:
+      'Free, open-source live wallpapers for Windows: video, GIFs, shaders, gradients, clock. Pauses for games and battery, honest 40-90 MB per monitor. No account, MIT.',
+    image: 'https://refrased.dev/og-livewall.jpg',
+    url: 'https://refrased.dev/livewall',
+  },
 ];
 
 const shell = readFileSync(join(dist, 'index.html'), 'utf8');
@@ -45,10 +53,11 @@ for (const r of routes) {
   html = set(html, /(<meta property="og:image" content=")[^"]*(")/, `$1${r.image}$2`);
   html = set(html, /(<meta property="og:url" content=")[^"]*(")/, `$1${r.url}$2`);
   html = set(html, /(<meta name="description" content=")[^"]*(")/, `$1${r.description}$2`);
-  html = html.replace(
-    '<meta name="twitter:card" content="summary_large_image">',
-    `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${r.title}"><meta name="twitter:description" content="${r.description}"><meta name="twitter:image" content="${r.image}">`
-  );
+  // index.html already carries twitter:* tags — replace, don't duplicate
+  // (crawlers may read the first one, which would be the homepage's).
+  html = set(html, /(<meta name="twitter:title" content=")[^"]*(")/, `$1${r.title}$2`);
+  html = set(html, /(<meta name="twitter:description" content=")[^"]*(")/, `$1${r.description}$2`);
+  html = set(html, /(<meta name="twitter:image" content=")[^"]*(")/, `$1${r.image}$2`);
   mkdirSync(join(dist, r.path), { recursive: true });
   writeFileSync(join(dist, r.path, 'index.html'), html);
   console.log('og shell:', r.path);

@@ -53,5 +53,14 @@ export const PROJECTS = [
     stack: ['Chrome Extension', 'JavaScript', 'MIT'],
     repo: 'https://github.com/Refrased/frameboard',
   },
+  {
+    slug: 'livewall', no: '07', name: 'Livewall', short: 'Livewall',
+    img: null, imgLazy: 'livewall',
+    blurb: 'Wallpaper Engine, but free and light.',
+    desc: 'Free, open-source live wallpapers for Windows — video, GIFs, shaders, gradients, clock. Pauses for games, 40–90 MB/monitor.',
+    long: 'A free, open-source live wallpaper app for Windows 10/11: video, GIFs, six WebGL shaders, animated gradients and a clock widget behind your desktop icons. Event-driven pause for fullscreen apps, lock and battery, multi-monitor and playlists, Wallpaper Engine workshop import, and an honest in-app RAM/CPU readout — roughly 40–90 MB per monitor. No account, no telemetry, MIT.',
+    stack: ['Rust', 'Tauri', 'Windows'],
+    repo: 'https://github.com/Refrased/livewall',
+  },
 ]
 export const projectBySlug = (slug) => PROJECTS.find((p) => p.slug === slug)

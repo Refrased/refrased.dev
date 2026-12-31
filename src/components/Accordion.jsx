@@ -14,8 +14,9 @@ export default function Accordion() {
   const [open, setOpen] = useState(0)
   const [lazyImgs, setLazyImgs] = useState({})
   useEffect(() => {
-    // Frameboard's card ships as an inlined data URI in its own chunk.
-    import('../data/frameboardCard.js').then((m) => setLazyImgs({ frameboard: m.default })).catch(() => {})
+    // Frameboard/Livewall cards ship as inlined data URIs in their own chunks.
+    import('../data/frameboardCard.js').then((m) => setLazyImgs((s) => ({ ...s, frameboard: m.default }))).catch(() => {})
+    import('../data/livewallCard.js').then((m) => setLazyImgs((s) => ({ ...s, livewall: m.default }))).catch(() => {})
   }, [])
   const click = (i, slug) => {
     if (window.innerWidth <= 768 && open !== i) { setOpen(i); return }
