@@ -216,6 +216,15 @@ export default function AsciiCam() {
         </div>
         <div className="mt-5 font-mono text-sm text-[#8e8b84]">{status}</div>
       </div>
+      <div className="mt-8 mx-auto max-w-4xl text-center">
+        <div className="font-mono text-xs tracking-[0.3em] text-[#8e8b84]">TAKE IT OFFLINE — FREE FOREVER</div>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/Refrased/ascii-cam/releases/latest/download/AsciiCamSetup.exe" className={`${btn} bg-[#f5f2ec] text-[#0a0a0b] hover:[background:var(--acc)]`}>Download for Windows (.exe)</a>
+          <a href="https://github.com/Refrased/ascii-cam/releases/latest/download/ascii-cam.zip" className={`${btn} border border-white/20 hover:[border-color:var(--acc)]`}>Download .zip (any OS)</a>
+          <a href="https://github.com/Refrased/ascii-cam" target="_blank" rel="noreferrer" className={`${btn} border border-white/20 hover:[border-color:var(--acc)]`}>⭐ Star on GitHub</a>
+        </div>
+        <div className="mt-3 text-xs text-[#8e8b84]">Single HTML file, works offline. Webcam needs https/localhost — upload works anywhere.</div>
+      </div>
     </PageShell>
   )
 }
