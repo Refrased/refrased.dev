@@ -70,6 +70,12 @@ export default function Freebies() {
 
   const active = visible.filter((f) => !isExpired(f))
   const expired = visible.filter(isExpired)
+  // Chunk the 53 offers by category, each heading carrying its count.
+  const grouped = CATEGORIES
+    .map((c) => [c, active.filter((f) => f.category === c)])
+    .filter(([, list]) => list.length > 0)
+  const catCount = (c) => FREEBIES.filter((f) => !isExpired(f) && (c === 'All' || f.category === c)).length
+  const typeCount = (t) => FREEBIES.filter((f) => !isExpired(f) && (t === 'all' || f.type === t)).length
 
   const share = async () => {
     const text = `I've claimed ${inr(claimedValue)} worth of student freebies (${claimed.size}/${FREEBIES.length}) — track yours at refrased.dev/freebies`
@@ -139,7 +145,7 @@ export default function Freebies() {
             style={{ width: pct + '%', transition: reduce ? 'none' : 'width 0.8s cubic-bezier(0.22,1,0.36,1)' }} />
         </div>
         <button onClick={share}
-          className="mt-5 cursor-pointer rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium transition hover:border-white/40">
+          className="mt-5 inline-flex min-h-11 cursor-pointer items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium transition hover:border-white/40">
           {copied ? 'Copied ✓' : 'Copy my claimed summary'}
         </button>
       </Reveal>
@@ -152,7 +158,7 @@ export default function Freebies() {
             <ul className="mt-3 space-y-2">
               {closingSoon.map((f) => (
                 <li key={f.id} className="flex flex-wrap items-baseline justify-between gap-2">
-                  <a href={f.url} target="_blank" rel="noreferrer" className="font-medium underline-offset-4 hover:underline">
+                  <a href={f.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline">
                     {f.name}
                   </a>
                   <span className="text-sm text-red-200">
@@ -172,12 +178,12 @@ export default function Freebies() {
             value={query} onChange={(e) => setQuery(e.target.value)}
             placeholder="Search offers, providers…"
             aria-label="Search offers"
-            className="w-full flex-1 rounded-full border border-white/12 bg-white/[0.03] px-5 py-3 outline-none placeholder:text-[#8e8b84] focus:border-white/35"
+            className="min-h-12 w-full flex-1 rounded-full border border-white/12 bg-white/[0.03] px-5 py-3 text-base outline-none placeholder:text-[#8e8b84] focus:border-white/35"
           />
           <label className="flex items-center gap-2 text-sm text-[#8e8b84]">
             Sort
             <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort offers"
-              className="cursor-pointer rounded-full border border-white/12 bg-[#111113] px-4 py-3 text-[#f5f2ec] outline-none focus:border-white/35">
+              className="min-h-12 cursor-pointer rounded-full border border-white/12 bg-[#111113] px-4 py-3 text-[#f5f2ec] outline-none focus:border-white/35">
               <option value="deadline">Deadline first</option>
               <option value="value">Highest value</option>
               <option value="effort">Easiest first</option>
@@ -187,38 +193,53 @@ export default function Freebies() {
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
           {['All', ...CATEGORIES].map((c) => (
             <button key={c} onClick={() => setCategory(c)} aria-pressed={category === c}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition ${category === c
+              className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm transition ${category === c
                 ? 'acc-bg border-transparent font-semibold text-black'
                 : 'border-white/12 text-[#c9c6bf] hover:border-white/35'}`}>
               {c}
+              <span className="text-xs tabular-nums opacity-70">{catCount(c)}</span>
             </button>
           ))}
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by type">
           {[['all', 'All types'], ['free', 'Free'], ['discount', 'Discounts'], ['chance', 'Chance-based']].map(([v, label]) => (
             <button key={v} onClick={() => setType(v)} aria-pressed={type === v}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition ${type === v
+              className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm transition ${type === v
                 ? 'border-white/60 bg-white/10 font-semibold'
                 : 'border-white/12 text-[#8e8b84] hover:border-white/35'}`}>
               {label}
+              <span className="text-xs tabular-nums opacity-70">{typeCount(v)}</span>
             </button>
           ))}
         </div>
+        <p className="text-sm text-[#8e8b84]" aria-live="polite">
+          Showing <span className="font-semibold text-[#f5f2ec]">{active.length}</span> of {catCount('All')} open offers,
+          grouped by category · {claimed.size} claimed
+        </p>
       </div>
 
-      {/* ---- cards ---- */}
+      {/* ---- cards, chunked by category ---- */}
       {visible.length === 0 ? (
         <div className="mt-16 rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-14 text-center">
           <p className="font-serif italic text-2xl">nothing here.</p>
           <p className="mt-2 text-[#8e8b84]">No offers match those filters — loosen up a little.</p>
           <button onClick={() => { setQuery(''); setCategory('All'); setType('all') }}
-            className="mt-5 cursor-pointer rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium hover:border-white/40">
+            className="mt-5 inline-flex min-h-11 cursor-pointer items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium hover:border-white/40">
             Reset filters
           </button>
         </div>
       ) : (
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {active.map((f, i) => {
+        <div className="mt-10 space-y-14">
+          {grouped.map(([cat, list]) => (
+            <section key={cat} aria-label={`${cat} offers`}>
+              <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="text-xl font-semibold tracking-tight">{cat}</h3>
+                <span className="text-xs uppercase tracking-[0.18em] text-[#8e8b84]">
+                  {list.length} {list.length === 1 ? 'offer' : 'offers'}
+                </span>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((f, i) => {
             const d = daysLeft(f.deadline)
             const isClaimed = claimed.has(f.id)
             const dead = isExpired(f)
@@ -241,8 +262,7 @@ export default function Freebies() {
                 <h3 className="mt-2 pr-16 text-lg font-semibold leading-snug">{f.name}</h3>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <span className="acc-bg rounded-full px-3 py-1 text-xs font-bold text-black">{f.value}</span>
-                  <span className="rounded-full border border-white/12 px-3 py-1 text-xs text-[#c9c6bf]">{TYPE_LABEL[f.type]}</span>
-                  <span className="rounded-full border border-white/12 px-3 py-1 text-xs text-[#c9c6bf]">{STATUS_LABEL[f.status]}</span>
+                  <span className="text-xs text-[#8e8b84]">{TYPE_LABEL[f.type]} · {STATUS_LABEL[f.status]}</span>
                   {dead && (
                     <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#c9c6bf]">
                       Expired {fmtDate(f.deadline)}
@@ -272,24 +292,27 @@ export default function Freebies() {
                 <div className="mt-auto flex items-center justify-between gap-3 pt-6">
                   {dead ? (
                     <span aria-disabled="true"
-                      className="cursor-not-allowed rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-[#8e8b84]">
+                      className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full bg-white/10 px-6 py-2.5 text-sm font-bold text-[#8e8b84]">
                       Expired
                     </span>
                   ) : (
                     <a href={f.url} target="_blank" rel="noreferrer"
-                      className="acc-bg rounded-full px-5 py-2.5 text-sm font-bold text-black transition hover:brightness-110">
+                      className="acc-bg inline-flex min-h-11 items-center rounded-full px-6 py-2.5 text-sm font-bold text-black transition hover:brightness-110">
                       Claim ↗
                     </a>
                   )}
-                  <label className="flex cursor-pointer items-center gap-2 text-sm text-[#c9c6bf]">
+                  <label className="flex min-h-11 cursor-pointer items-center gap-2.5 px-2 text-sm text-[#c9c6bf]">
                     <input type="checkbox" checked={isClaimed} onChange={() => toggle(f.id)}
-                      className="h-4 w-4 cursor-pointer accent-[var(--acc)]" />
+                      className="h-5 w-5 cursor-pointer accent-[var(--acc)]" />
                     Claimed
                   </label>
                 </div>
               </m.article>
             )
           })}
+              </div>
+            </section>
+          ))}
         </div>
       )}
 
@@ -312,9 +335,9 @@ export default function Freebies() {
                   <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#c9c6bf]">
                     Expired {fmtDate(f.deadline)}
                   </span>
-                  <label className="flex cursor-pointer items-center gap-2 text-sm text-[#c9c6bf]">
+                  <label className="flex min-h-11 cursor-pointer items-center gap-2.5 px-2 text-sm text-[#c9c6bf]">
                     <input type="checkbox" checked={claimed.has(f.id)} onChange={() => toggle(f.id)}
-                      className="h-4 w-4 cursor-pointer accent-[var(--acc)]" />
+                      className="h-5 w-5 cursor-pointer accent-[var(--acc)]" />
                     Claimed
                   </label>
                 </div>

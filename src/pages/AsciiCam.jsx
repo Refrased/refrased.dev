@@ -172,14 +172,16 @@ export default function AsciiCam() {
     a.click()
   }
 
-  const btn = 'rounded-full font-semibold px-6 py-3 cursor-pointer transition-colors text-sm'
+  const btn = 'inline-flex min-h-11 items-center justify-center rounded-full font-medium px-6 py-3 cursor-pointer transition-colors text-sm'
+  const btnPrimary = 'inline-flex min-h-[52px] items-center justify-center rounded-full font-semibold px-8 py-4 cursor-pointer transition-colors text-base bg-[#f5f2ec] text-[#0a0a0b] hover:[background:var(--acc)]'
   return (
     <PageShell title={<>ASCII <Serif>Cam</Serif></>}
       lede="Drop a video or use your webcam and watch it become animated pixels. Everything runs locally in your browser — nothing is uploaded.">
       <video ref={videoRef} muted loop playsInline className="hidden" />
       <div className="mt-12 mx-auto max-w-4xl rounded-3xl border border-white/10 p-6 sm:p-10 bg-gradient-to-br from-white/[0.04] to-transparent text-center">
+        <p className="mb-6 text-xs uppercase tracking-[0.2em] text-[#8e8b84]">1 · Add a video or webcam&nbsp;&nbsp;→&nbsp;&nbsp;2 · Tweak&nbsp;&nbsp;→&nbsp;&nbsp;3 · Save</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <label className={`${btn} bg-[#f5f2ec] text-[#0a0a0b] hover:[background:var(--acc)]`}>
+          <label className={btnPrimary}>
             Upload video / image
             <input type="file" accept="video/*,image/*" onChange={onFile} className="hidden" />
           </label>
@@ -189,24 +191,24 @@ export default function AsciiCam() {
           {running && <button onClick={stop} className={`${btn} border border-white/20 hover:[border-color:var(--acc)]`}>Stop</button>}
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm text-[#8e8b84]">
-          <label className="flex items-center gap-3">Detail
-            <input type="range" min="60" max="260" value={cols} onChange={(e) => setCols(+e.target.value)} className="accent-[var(--acc)]" />
-            <span className="font-mono">{cols}</span>
+          <label className="flex min-h-11 items-center gap-3">Detail
+            <input type="range" min="60" max="260" value={cols} onChange={(e) => setCols(+e.target.value)} className="h-11 cursor-pointer accent-[var(--acc)]" />
+            <span className="w-10 text-left font-mono tabular-nums">{cols}</span>
           </label>
-          <label className="flex items-center gap-3">Style
+          <label className="flex min-h-11 items-center gap-3">Style
             <select value={style} onChange={(e) => setStyle(e.target.value)}
-              className="bg-[#101012] border border-white/15 rounded-full px-4 py-2 text-[#f5f2ec] outline-none">
+              className="min-h-11 cursor-pointer bg-[#101012] border border-white/15 rounded-full px-4 py-2 text-[#f5f2ec] outline-none">
               <option value="color">Colour pixels</option>
               <option value="mono">Mono ASCII</option>
               <option value="blocks">Blocks</option>
             </select>
           </label>
-          <label className="flex items-center gap-3">Speed
-            <input type="range" min="0.25" max="2" step="0.25" value={speed} onChange={(e) => setSpeed(+e.target.value)} className="accent-[var(--acc)]" />
-            <span className="font-mono">{speed}×</span>
+          <label className="flex min-h-11 items-center gap-3">Speed
+            <input type="range" min="0.25" max="2" step="0.25" value={speed} onChange={(e) => setSpeed(+e.target.value)} className="h-11 cursor-pointer accent-[var(--acc)]" />
+            <span className="w-10 text-left font-mono tabular-nums">{speed}×</span>
           </label>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={invert} onChange={(e) => setInvert(e.target.checked)} className="accent-[var(--acc)]" />
+          <label className="flex min-h-11 items-center gap-2.5 px-2 cursor-pointer">
+            <input type="checkbox" checked={invert} onChange={(e) => setInvert(e.target.checked)} className="h-5 w-5 accent-[var(--acc)]" />
             Invert
           </label>
         </div>
@@ -214,14 +216,14 @@ export default function AsciiCam() {
           <canvas ref={canvasRef} width="880" height="300"
             className={`max-w-full h-auto rounded-2xl border border-white/10 bg-[#050506] mt-7 ${running ? 'block' : 'hidden'}`} />
         </div>
-        <div className="mt-5 font-mono text-sm text-[#8e8b84]">{status}</div>
+        <div className="mt-5 font-mono text-sm text-[#8e8b84]" role="status" aria-live="polite">{status}</div>
       </div>
       <div className="mt-8 mx-auto max-w-4xl text-center">
         <div className="font-mono text-xs tracking-[0.3em] text-[#8e8b84]">TAKE IT OFFLINE — FREE FOREVER</div>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <a href="https://github.com/Refrased/ascii-cam/releases/latest/download/AsciiCamSetup.exe" className={`${btn} bg-[#f5f2ec] text-[#0a0a0b] hover:[background:var(--acc)]`}>Download for Windows (.exe)</a>
-          <a href="https://github.com/Refrased/ascii-cam/releases/latest/download/ascii-cam.zip" className={`${btn} border border-white/20 hover:[border-color:var(--acc)]`}>Download .zip (any OS)</a>
-          <a href="https://github.com/Refrased/ascii-cam" target="_blank" rel="noreferrer" className={`${btn} border border-white/20 hover:[border-color:var(--acc)]`}>⭐ Star on GitHub</a>
+          <a href="https://github.com/Refrased/ascii-cam/releases/latest/download/AsciiCamSetup.exe" className={btnPrimary}>Download for Windows (.exe) ↓</a>
+          <a href="https://github.com/Refrased/ascii-cam/releases/latest/download/ascii-cam.zip" className={`${btn} border border-white/20 text-[#c9c6bf] hover:text-[#f5f2ec] hover:[border-color:var(--acc)]`}>Download .zip (any OS)</a>
+          <a href="https://github.com/Refrased/ascii-cam" target="_blank" rel="noreferrer" className={`${btn} border border-white/20 text-[#c9c6bf] hover:text-[#f5f2ec] hover:[border-color:var(--acc)]`}>★ Star on GitHub</a>
         </div>
         <div className="mt-3 text-xs text-[#8e8b84]">Single HTML file, works offline. Webcam needs https/localhost — upload works anywhere.</div>
       </div>

@@ -31,17 +31,17 @@ function SectionTitle({ children }) {
 
 function Downloads({ center = false }) {
   return (
-    <div className={`flex flex-wrap items-center gap-3.5 ${center ? 'justify-center' : ''}`}>
+    <div className={`flex flex-wrap items-center gap-x-4 gap-y-3 ${center ? 'justify-center' : ''}`}>
       <a href={EXE}
-        className="rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-7 py-3.5 hover:[background:var(--acc)] transition-colors">
+        className="rounded-full bg-[#f5f2ec] text-[#0a0a0b] text-base font-semibold px-8 py-4 shadow-[0_12px_44px_-12px_rgba(167,139,250,0.9)] hover:[background:var(--acc)] transition-colors">
         Download for Windows (.exe) ↓
       </a>
       <a href={ZIP}
-        className="rounded-full border border-white/20 font-semibold px-7 py-3.5 hover:[border-color:var(--acc)] transition-colors">
+        className="rounded-full border border-white/20 text-sm font-medium px-5 py-3 hover:[border-color:var(--acc)] transition-colors">
         Portable .zip ↓
       </a>
       <a href={REPO} target="_blank" rel="noreferrer"
-        className="rounded-full border border-white/20 font-semibold px-7 py-3.5 hover:[border-color:var(--acc)] transition-colors">
+        className="text-sm text-[#8e8b84] underline underline-offset-4 px-1 py-3 hover:text-[#f5f2ec] transition-colors">
         ★ Star on GitHub
       </a>
     </div>

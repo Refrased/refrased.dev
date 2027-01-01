@@ -68,7 +68,7 @@ export default function EmailReveal({ large = false }) {
         onKeyUp={endHold}
         onContextMenu={(e) => e.preventDefault()}
         aria-label="Press and hold to reveal email address"
-        className={`relative overflow-hidden rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.14em] text-[#8e8b84] transition hover:border-white/40 hover:text-[#f5f2ec] select-none touch-none ${large ? 'sm:text-sm' : ''}`}
+        className={`relative inline-flex min-h-11 items-center overflow-hidden rounded-full border border-white/15 px-5 py-2 text-xs uppercase tracking-[0.14em] text-[#8e8b84] transition hover:border-white/40 hover:text-[#f5f2ec] select-none touch-none ${large ? 'sm:text-sm' : ''}`}
       >
         <span
           aria-hidden="true"
@@ -93,7 +93,7 @@ export default function EmailReveal({ large = false }) {
         type="button"
         onClick={copyEmail}
         aria-live="polite"
-        className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs uppercase tracking-[0.14em] text-[#8e8b84] transition hover:border-white/40 hover:text-[#f5f2ec] active:scale-95"
+        className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-[#8e8b84] transition hover:border-white/40 hover:text-[#f5f2ec] active:scale-95"
       >
         {copied ? 'Copied ✓' : 'Copy'}
       </button>

@@ -12,10 +12,10 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#8e8b84]">
           <span>© 2026 refrased</span>
-          <Link to="/about" className="underline underline-offset-4 hover:text-[#f5f2ec]">About</Link>
-          <Link to="/faq" className="underline underline-offset-4 hover:text-[#f5f2ec]">FAQ</Link>
-          <Link to="/privacy" className="underline underline-offset-4 hover:text-[#f5f2ec]">Privacy</Link>
-          <a href="https://github.com/Refrased" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[#f5f2ec]">GitHub ↗</a>
+          <Link to="/about" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#f5f2ec]">About</Link>
+          <Link to="/faq" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#f5f2ec]">FAQ</Link>
+          <Link to="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#f5f2ec]">Privacy</Link>
+          <a href="https://github.com/Refrased" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#f5f2ec]">GitHub ↗</a>
           <span className="ml-auto hidden sm:block">Press ⌘K to go anywhere</span>
         </div>
       </div>

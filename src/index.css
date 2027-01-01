@@ -12,6 +12,8 @@ body[data-theme=jade]{--acc:#2dd4bf} body[data-theme=ember]{--acc:#fb923c}
 body[data-theme=shadow]{--acc:#818cf8} body[data-theme=spark]{--acc:#facc15}
 body { background:#0a0a0b; color:#f5f2ec; font-family:Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
 ::selection { background:var(--acc); color:#0a0a0b; }
+/* UX: one consistent, visible keyboard focus ring site-wide. */
+:focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:4px; }
 .acc-text{color:var(--acc)} .acc-bg{background:var(--acc)} .acc-border{border-color:var(--acc)}
 @keyframes bg-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-8%,-18px,0); } }
 .bg-drift { animation: bg-drift 5s ease-in-out infinite alternate; }
