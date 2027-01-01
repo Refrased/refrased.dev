@@ -9,12 +9,11 @@ const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'))
 const CursorGlow = lazy(() => import('./components/CursorGlow.jsx'))
 const Terminal = lazy(() => import('./components/Terminal.jsx'))
 import Home from './pages/Home.jsx'
-import Projects from './pages/Work.jsx'
-import About from './pages/About.jsx'
-import Games from './pages/Games.jsx'
-import ProjectPage from './pages/ProjectPage.jsx'
 // Heavy pages load on demand — home stays light.
 const importers = {
+  '/projects': () => import('./pages/Work.jsx'),
+  '/games': () => import('./pages/Games.jsx'),
+  '/about': () => import('./pages/About.jsx'),
   '/ascii': () => import('./pages/AsciiCam.jsx'),
   '/pixel': () => import('./pages/PixelStudio.jsx'),
   '/tracker': () => import('./pages/Tracker.jsx'),
@@ -43,9 +42,13 @@ const Tools = lazy(importers['/tools'])
 const Frameboard = lazy(importers['/frameboard'])
 const Livewall = lazy(importers['/livewall'])
 const Brand = lazy(importers['/brand'])
-import Faq from './pages/Faq.jsx'
-import Privacy from './pages/Privacy.jsx'
-import NotFound from './pages/NotFound.jsx'
+const Projects = lazy(() => import('./pages/Work.jsx'))
+const About = lazy(() => import('./pages/About.jsx'))
+const Games = lazy(() => import('./pages/Games.jsx'))
+const ProjectPage = lazy(() => import('./pages/ProjectPage.jsx'))
+const Faq = lazy(() => import('./pages/Faq.jsx'))
+const Privacy = lazy(() => import('./pages/Privacy.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 const Snake = lazy(importers['/snake'])
 const Memory = lazy(importers['/memory'])
 const AimTrainer = lazy(importers['/aim'])

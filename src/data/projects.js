@@ -46,7 +46,7 @@ export const PROJECTS = [
   },
   {
     slug: 'frameboard', no: '06', name: 'Frameboard', short: 'Frameboard',
-    img: null, imgLazy: 'frameboard',
+    img: '/img/frameboard-card.webp',
     blurb: 'Bookmark boards for your new tab.',
     desc: 'Free, local-only Chrome new-tab bookmark boards — 8 arrangements, 18 styles, animated wallpapers.',
     long: 'A free, open-source Chrome extension that turns your new tab into bookmark boards floating over your wallpaper. Center Stage keeps the subject clear with boards left and right; 8 arrangements and 18 styles, animated GIF/MP4/WebM wallpapers, smart search, and no account or tracking — everything stays local. 653 KB, MIT, free forever.',
@@ -55,7 +55,7 @@ export const PROJECTS = [
   },
   {
     slug: 'livewall', no: '07', name: 'Livewall', short: 'Livewall',
-    img: null, imgLazy: 'livewall',
+    img: '/img/livewall-card.webp',
     blurb: 'Wallpaper Engine, but free and light.',
     desc: 'Free, open-source live wallpapers for Windows — video, GIFs, shaders, gradients, clock. Pauses for games, 40–90 MB/monitor.',
     long: 'A free, open-source live wallpaper app for Windows 10/11: video, GIFs, six WebGL shaders, animated gradients and a clock widget behind your desktop icons. Event-driven pause for fullscreen apps, lock and battery, multi-monitor and playlists, Wallpaper Engine workshop import, and an honest in-app RAM/CPU readout — roughly 40–90 MB per monitor. No account, no telemetry, MIT.',

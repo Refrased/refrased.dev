@@ -2,7 +2,7 @@
 // - HTML navigations: network-first (never serve a stale site), cache fallback offline.
 // - Hashed /assets/* and /img/*: cache-first (immutable names).
 // - Everything else: network, no caching (APIs untouched).
-const CACHE = 'refrased-v1'
+const CACHE = 'refrased-v2'
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => e.waitUntil(
   caches.keys()

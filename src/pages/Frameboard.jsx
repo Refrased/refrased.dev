@@ -2,7 +2,9 @@ import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PageShell, { Serif } from '../components/PageShell.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { IMAGES } from './frameboardImages.js'
+// Screenshots extracted to dist/img/frameboard/*.webp at build time
+// (scripts/optimize-images.mjs) — cacheable URLs, not base64 in JS.
+const img = (name) => `/img/frameboard/${name}.webp`
 
 const DOWNLOAD = 'https://github.com/Refrased/frameboard/releases/latest'
 const REPO = 'https://github.com/Refrased/frameboard'
@@ -55,7 +57,7 @@ function Gallery({ items, prefix }) {
       {items.map(([slug, name], i) => (
         <Reveal key={slug} delay={(i % 4) * 0.07}>
           <figure className="group">
-            <img src={IMAGES[`${prefix}-${slug}`]} alt={`Frameboard ${name}`}
+            <img src={img(`${prefix}-${slug}`)} alt={`Frameboard ${name}`}
               loading="lazy" width="1000" height="562"
               className="w-full aspect-video object-cover rounded-2xl border border-white/10 transition-transform duration-500 group-hover:scale-[1.02]" />
             <figcaption className="mt-2.5 text-sm text-[#8e8b84] group-hover:text-[#f5f2ec] transition-colors">{name}</figcaption>
@@ -79,18 +81,18 @@ export default function Frameboard() {
     >
       <Reveal className="mt-9 flex flex-wrap items-center gap-3.5">
         <a href={DOWNLOAD} target="_blank" rel="noreferrer"
-          className="rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-7 py-3.5 hover:[background:var(--acc)] transition-colors">
+          className="inline-flex min-h-[52px] items-center rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-8 py-4 text-base hover:[background:var(--acc)] transition-colors">
           Download Frameboard ↓
         </a>
         <a href={REPO} target="_blank" rel="noreferrer"
-          className="rounded-full border border-white/20 font-semibold px-7 py-3.5 hover:border-white/50 transition-colors">
+          className="inline-flex min-h-11 items-center rounded-full border border-white/20 font-medium px-6 py-3 text-sm text-[#c9c6bf] hover:text-[#f5f2ec] hover:border-white/50 transition-colors">
           ★ Star on GitHub
         </a>
-        <span className="text-sm text-[#8e8b84]">v1.6.0 · Chrome · MIT · 653 KB</span>
+        <span className="text-sm text-[#8e8b84]">Free · v1.6.0 · Chrome · MIT · 653 KB</span>
       </Reveal>
 
       <Reveal className="mt-12">
-        <img src={IMAGES.hero} alt="Frameboard Center Stage — boards left and right, wallpaper subject in the middle"
+        <img src={img('hero')} fetchPriority="high" alt="Frameboard Center Stage — boards left and right, wallpaper subject in the middle"
           width="1600" height="900"
           className="w-full rounded-3xl border border-white/10" />
         <p className="mt-3 text-sm text-[#8e8b84]">Center Stage, the default: page bar on top, boards left and right, your wallpaper’s subject untouched in the middle.</p>
@@ -99,12 +101,13 @@ export default function Frameboard() {
       <Reveal className="mt-16 sm:mt-20">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
-            ['653 KB', 'the whole extension'],
-            ['55.36 MiB', 'what the paid alternative weighs'],
-            ['₹2,700/yr', 'what it charges — Frameboard is ₹0, forever'],
-          ].map(([big, small]) => (
-            <div key={big} className="rounded-3xl border border-white/10 p-6 sm:p-7">
-              <div className="text-3xl sm:text-4xl font-semibold tracking-tight">{big}</div>
+            ['Frameboard size', '653 KB', 'the whole extension — ₹0, forever', true],
+            ['Paid alternative size', '55.36 MiB', 'what the paid alternative weighs', false],
+            ['Paid alternative price', '₹2,700/yr', 'what it charges every year', false],
+          ].map(([label, big, small, highlight]) => (
+            <div key={label} className={`rounded-3xl border p-6 sm:p-7 ${highlight ? 'acc-border bg-white/[0.03]' : 'border-white/10'}`}>
+              <div className="text-[0.68rem] uppercase tracking-[0.2em] text-[#8e8b84]">{label}</div>
+              <div className={`mt-2 text-3xl sm:text-4xl font-semibold tracking-tight ${highlight ? 'acc-text' : ''}`}>{big}</div>
               <div className="text-[#8e8b84] mt-1.5 text-sm leading-relaxed">{small}</div>
             </div>
           ))}
@@ -160,7 +163,7 @@ export default function Frameboard() {
         </ol>
         <Reveal className="mt-9">
           <a href={DOWNLOAD} target="_blank" rel="noreferrer"
-            className="inline-block rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-7 py-3.5 hover:[background:var(--acc)] transition-colors">
+            className="inline-flex min-h-[52px] items-center rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-8 py-4 text-base hover:[background:var(--acc)] transition-colors">
             Get the latest release ↓
           </a>
         </Reveal>
@@ -177,7 +180,7 @@ export default function Frameboard() {
           </p>
         </Reveal>
         <Reveal className="mt-10">
-          <img src={IMAGES.hideFooter} alt="Guide: turning off Show footer on new tab page in Customize Chrome"
+          <img src={img('hideFooter')} alt="Guide: turning off Show footer on new tab page in Customize Chrome"
             loading="lazy" width="1280" height="800"
             className="w-full max-w-4xl rounded-3xl border border-white/10" />
         </Reveal>
@@ -192,18 +195,18 @@ export default function Frameboard() {
         </p>
         <div className="flex flex-wrap justify-center gap-3.5 mt-8">
           <a href={REPO} target="_blank" rel="noreferrer"
-            className="rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-7 py-3.5 hover:[background:var(--acc)] transition-colors">
+            className="inline-flex min-h-[52px] items-center rounded-full bg-[#f5f2ec] text-[#0a0a0b] font-semibold px-8 py-4 text-base hover:[background:var(--acc)] transition-colors">
             ★ Star Frameboard
           </a>
           <a href={DOWNLOAD} target="_blank" rel="noreferrer"
-            className="rounded-full border border-white/20 font-semibold px-7 py-3.5 hover:border-white/50 transition-colors">
+            className="inline-flex min-h-11 items-center rounded-full border border-white/20 font-medium px-6 py-3 text-sm text-[#c9c6bf] hover:text-[#f5f2ec] hover:border-white/50 transition-colors">
             Download ↓
           </a>
         </div>
       </Reveal>
 
       <div className="mt-16">
-        <Link to="/projects" className="text-[#8e8b84] underline underline-offset-4 hover:text-[#f5f2ec]">← All projects</Link>
+        <Link to="/projects" className="inline-flex min-h-11 items-center text-[#8e8b84] underline underline-offset-4 hover:text-[#f5f2ec]">← All projects</Link>
       </div>
     </PageShell>
   )
